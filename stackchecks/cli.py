@@ -9,6 +9,10 @@ import argparse
 import json
 from typing import Sequence
 
+from . import __version__
+from .checks import known_types
+from .config import DEFAULT_CONFIG_FILE, load_config
+from .errors import ConfigError
 
 def possitive_seconds(sec: str)->float:
   try:
@@ -73,6 +77,14 @@ def main (argv: Sequence[str] | None= None)-> int:
     return int(se.code or 0)
 
 
+
+
+
+
+def _cmd_list_types() -> int:
+  """Implement ``stackcheck list-types``: one registered type per line."""
+  print("\n".join(known_types()))
+  return 0
   
 
 
