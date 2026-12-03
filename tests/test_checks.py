@@ -5,6 +5,7 @@ from collections import namedtuple
 from types import SimpleNamespace
 import pytest
 
+from stackchecks.models import checkResult
 from stackchecks.checks import  http, port
 _Usage = namedtuple("usage", ["total", "used", "free"])
 
@@ -104,7 +105,7 @@ def test_port_result_schema_from_open_socket(monkeypatch):
 
 
 def test_check_result_to_dict_schema():
-    data = CheckResult("http", "x", True, "200", 12.345, None).to_dict()
+    data = ("http", "x", True, "200", 12.345, None).to_dict()
     assert set(data) == {"name", "target", "ok", "details", "duration_ms", "error"}
     assert data["duration_ms"] == 12.35  # rounded for stable JSON output
 
