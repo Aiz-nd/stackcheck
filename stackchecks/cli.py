@@ -13,6 +13,8 @@ from . import __version__
 from .checks import known_types
 from .config import DEFAULT_CONFIG_FILE, load_config
 from .errors import ConfigError
+from .reporter import print_table
+from .runner import run_check
 
 def possitive_seconds(sec: str)->float:
   try:
@@ -75,8 +77,39 @@ def main (argv: Sequence[str] | None= None)-> int:
     args = cli_build().parse_args(argv)
   except SystemExit as se:
     return int(se.code or 0)
+  try:
+    if args.command == "run":
+      return _cmd_run(args)
+    if args.command == "list-types":
+      return _cmd_list_types()
+  except KeyboardInterrupt:
+    print("stackcheck: interrupted", file=sys.stderr)
+    return 130
+  except ConfigError as exc:  # defensive: per-check config errors escaping late
+    print(f"stackcheck: config error: {exc}", file=sys.stderr)
+    return 2
+  except Exception as exc:
+    if os.environ.get("STACKCHECK_DEBUG"):
+      raise
+    print(f"stackcheck: unexpected error: {type(exc).__name__}: {exc}", file=sys.stderr)
+    return 2
+  return 2 # argparse refuse tovrun without a subcommande
 
 
+
+def _cmd_run(args: argparse.Namespace) -> int:
+  try:
+    checks = load_config(args.config_file)
+  except ConfigError as exc:
+    print(f"stackcheck: {exc}", file=sys.stderr)
+    return 2
+
+  results = run_check(checks, global_timeout=args.timeout)
+  if args.as_json:
+    print(json.dumps([result.to_dict() for result in results], indent=2))
+  else:
+    print_table(results, color=False if args.no_color else None)
+  return 0 if all(result.ok for result in results) else 1
 
 
 
