@@ -1,0 +1,15 @@
+checks:
+  - type: disk
+    path: /
+    threshold: 99
+
+  - type: memory
+    threshold: 99   
+  - type: http
+    url: https://facebook.com
+    expected_status: 200
+  - type: port
+    host: localhost
+    port: 5432
+  - type: docker
+    container: my-api

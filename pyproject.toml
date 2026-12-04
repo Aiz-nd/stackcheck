@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stackcheck"
+description = "Health-check tool for services, run from the terminal."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "stackcheck contributors" }]
+keywords = ["healthcheck", "monitoring", "devops", "ci"]
+# Core stays dependency-light on purpose: PyYAML is the only hard dependency
+# (config parsing), everything else is standard library.
+dependencies = ["PyYAML>=6.0"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+# psutil makes the memory check portable (macOS etc.); without it the check
+# falls back to /proc/meminfo (Linux) or ctypes on Windows.
+memory = ["psutil>=5.9"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+stackcheck = "stackcheck.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "stackcheck.__version__" }
+
+[tool.setuptools]
+packages = ["stackcheck", "stackcheck.checks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
