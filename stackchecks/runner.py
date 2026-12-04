@@ -8,7 +8,7 @@ from .models import checkResult
 
 MAX_WORKERS= 32
 
-def run_check(checks: list[dict[str, Any]], *, global_timeout: float |None= None, max_workers: int |None= None)-> list[checkResult]:
+def run_checks(checks: list[dict[str, Any]], *, global_timeout: float |None= None, max_workers: int |None= None)-> list[checkResult]:
   resolved: list[dict[str, Any]] = []
   for entry in checks:
     merged = dict(entry)

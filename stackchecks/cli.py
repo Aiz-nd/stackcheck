@@ -13,7 +13,7 @@ from .checks import known_types
 from .config import DEFAULT_CONFIG_FILE, load_config
 from .errors import ConfigError
 from .reporter import print_table
-from .runner import run_check
+from .runner import run_checks
 
 def possitive_seconds(sec: str)->float:
   try:
@@ -103,7 +103,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     print(f"stackchecks: {exc}", file=sys.stderr)
     return 2
 
-  results = run_check(checks, global_timeout=args.timeout)
+  results = run_checks(checks, global_timeout=args.timeout)
   if args.as_json:
     print(json.dumps([result.to_dict() for result in results], indent=2))
   else:
