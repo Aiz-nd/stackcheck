@@ -8,7 +8,7 @@ import yaml
 from .checks import get_check
 from .errors import ConfigError
 
-DEFAULT_CONFIG_FILE="stackcheck.yaml"
+DEFAULT_CONFIG_FILE="sample.yml"
 
 _ALLOWEWED_TOP_LEVEL= frozenset({"checks"}) 
 
@@ -45,7 +45,7 @@ def load_config(path: str | Path= DEFAULT_CONFIG_FILE) -> list[dict[str, any]]:
 
 
 
-def _load_entry(entry: Any, * context: str)-> dict[str,  Any]:
+def _load_entry(entry: Any, * ,context: str)-> dict[str,  Any]:
   if not isinstance(entry, dict):
     raise ConfigError(
       f"{context}: every entry under 'checks' must be a mapping like "

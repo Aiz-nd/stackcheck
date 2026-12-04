@@ -16,7 +16,7 @@ def run_check(checks: list[dict[str, Any]], *, global_timeout: float |None= None
       merged["timeout"] = global_timeout 
     elif not merged.get("timeout"):
       merged["timeout"] = DEFAULT_TIMEOUT
-      resolved.append(merged)
+    resolved.append(merged)
   if not resolved:
    return []
 

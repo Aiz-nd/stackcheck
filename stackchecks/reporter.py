@@ -11,7 +11,7 @@ import os
 import sys
 from typing import TextIO
 
-from .models import CheckResult
+from .models import checkResult
 
 _GREEN = "\x1b[32m"
 _RED = "\x1b[31m"
@@ -60,7 +60,7 @@ def _use_unicode_marks(stream: TextIO) -> bool:
 
 
 def print_table(
-    results: list[CheckResult],
+    results: list[checkResult],
     *,
     stream: TextIO | None = None,
     color: bool | None = None,

@@ -13,7 +13,7 @@ DEFAULTS: dict[str, Any] = {"expected_status": "running"}
 
 _KNOWN_STATUS= frozenset({"created", "running", "paused", "restarting", "removing", "exited", "dead"})
 
-def validation(cfg: dict[str, Any], ctx: str)-> None:
+def validate(cfg: dict[str, Any], ctx: str)-> None:
   required_keys(cfg, required=("container",), allowed=ALLOWED_KEYS | {"type"}, ctx=ctx)
   get_str(cfg, "container", ctx)
   expected = get_str(cfg, "expected_status", ctx)

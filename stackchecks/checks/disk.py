@@ -10,7 +10,7 @@ from . import register
 ALLOWED_KEYS = frozenset({"path", "threshold", "timeout"})
 DEFAULTS: dict[str, Any] = {"threshold": 90}
 
-def validation(cfg: dict[str, Any], ctx: str)->None:
+def validate(cfg: dict[str, Any], ctx: str)->None:
   required_keys(cfg, required=("path",), allowed=ALLOWED_KEYS | {"type"}, ctx=ctx)
   get_str(cfg, "path", ctx)
   get_percent(cfg, "threshold", ctx)

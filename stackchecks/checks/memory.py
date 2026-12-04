@@ -40,17 +40,17 @@ def _windows_percent() -> float:
 
   class _MemoryStatusEx(ctypes.Structure):
       """ctypes mirror of the win32 MEMORYSTATUSEX struct."""
-  _fields_ = [
-    ("dwLength", ctypes.c_uint32),
-    ("dwMemoryLoad", ctypes.c_uint32),
-    ("ullTotalPhys", ctypes.c_uint64),
-    ("ullAvailPhys", ctypes.c_uint64),
-    ("ullTotalPageFile", ctypes.c_uint64),
-    ("ullAvailPageFile", ctypes.c_uint64),
-    ("ullTotalVirtual", ctypes.c_uint64),
-    ("ullAvailVirtual", ctypes.c_uint64),
-    ("ullAvailExtendedVirtual", ctypes.c_uint64),
-  ]
+      _fields_ = [
+        ("dwLength", ctypes.c_uint32),
+        ("dwMemoryLoad", ctypes.c_uint32),
+        ("ullTotalPhys", ctypes.c_uint64),
+        ("ullAvailPhys", ctypes.c_uint64),
+        ("ullTotalPageFile", ctypes.c_uint64),
+        ("ullAvailPageFile", ctypes.c_uint64),
+        ("ullTotalVirtual", ctypes.c_uint64),
+        ("ullAvailVirtual", ctypes.c_uint64),
+        ("ullAvailExtendedVirtual", ctypes.c_uint64),
+        ]
 
   status = _MemoryStatusEx()
   status.dwLength = ctypes.sizeof(_MemoryStatusEx)

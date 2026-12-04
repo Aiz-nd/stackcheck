@@ -3,7 +3,7 @@ import pytest
 from stackchecks.errors import(
   DEFAULT_TIMEOUT, ConfigError, fail, get_int, get_number, get_str, get_percent, required_keys
 ) 
-CTX= "stackcheck.yaml, check #1"
+CTX= "sample.yml, check #1"
 
 def test_fail_raises_config_error():
     with pytest.raises(ConfigError, match="boom"):

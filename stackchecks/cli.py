@@ -1,6 +1,5 @@
-
-from . import __version__
 from __future__ import annotations
+from . import __version__
 from .config import DEFAULT_CONFIG_FILE
 
 import os
@@ -27,7 +26,7 @@ def possitive_seconds(sec: str)->float:
 
 def cli_build() -> argparse.ArgumentParser:
   parser= argparse.ArgumentParser(
-    prog= "stackcheck",
+    prog= "stackchecks",
     description="a CLI tool to check your stack from the terminal",
     epilog="Exit codes: 0: All checks passed, 1: Atleast one failed, 2: config/usage error."
   )
@@ -83,15 +82,15 @@ def main (argv: Sequence[str] | None= None)-> int:
     if args.command == "list-types":
       return _cmd_list_types()
   except KeyboardInterrupt:
-    print("stackcheck: interrupted", file=sys.stderr)
+    print("stackchecks: interrupted", file=sys.stderr)
     return 130
   except ConfigError as exc:  # defensive: per-check config errors escaping late
-    print(f"stackcheck: config error: {exc}", file=sys.stderr)
+    print(f"stackchecks: config error: {exc}", file=sys.stderr)
     return 2
   except Exception as exc:
     if os.environ.get("STACKCHECK_DEBUG"):
       raise
-    print(f"stackcheck: unexpected error: {type(exc).__name__}: {exc}", file=sys.stderr)
+    print(f"stackchecks: unexpected error: {type(exc).__name__}: {exc}", file=sys.stderr)
     return 2
   return 2 # argparse refuse tovrun without a subcommande
 
@@ -101,7 +100,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
   try:
     checks = load_config(args.config_file)
   except ConfigError as exc:
-    print(f"stackcheck: {exc}", file=sys.stderr)
+    print(f"stackchecks: {exc}", file=sys.stderr)
     return 2
 
   results = run_check(checks, global_timeout=args.timeout)
@@ -115,7 +114,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
 
 def _cmd_list_types() -> int:
-  """Implement ``stackcheck list-types``: one registered type per line."""
+  """Implement ``stackchecks list-types``: one registered type per line."""
   print("\n".join(known_types()))
   return 0
   

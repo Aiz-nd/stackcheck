@@ -1,9 +1,9 @@
 """
 this data structures is shared by every part of this tool
 """
-
-from dataclasses import dataclass
 from __future__ import annotations
+from dataclasses import dataclass
+
 
 @dataclass
 class checkResult:
@@ -21,6 +21,6 @@ class checkResult:
       "target":self.target,
       "ok":self.ok,
       "details":self.details,
-      "duration_ms":self.duration_ms,
+      "duration_ms":round(self.duration_ms),
       "error":self.error 
     }

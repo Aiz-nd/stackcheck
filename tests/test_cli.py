@@ -12,7 +12,7 @@ import pytest
 from stackchecks import reporter
 from stackchecks.models import checkResult
 
-CLI = [sys.executable, "-m", "stackcheck"]
+CLI = [sys.executable, "-m", "stackchecks"]
 SAMPLE = Path(__file__).parent / "fixtures" / "sample.yml"
 
 
@@ -26,7 +26,7 @@ def _free_port():
         return s.getsockname()[1]
 
 
-def _write_config(tmp_path, text, name="stackcheck.yml"):
+def _write_config(tmp_path, text, name="sample.yml"):
     path = tmp_path / name
     path.write_text(text, encoding="utf-8")
     return path
@@ -38,7 +38,7 @@ def _write_config(tmp_path, text, name="stackcheck.yml"):
 def test_version_exits_zero():
     result = _cli("--version")
     assert result.returncode == 0
-    assert "stackcheck" in result.stdout
+    assert "stackchecks" in result.stdout
 
 
 def test_list_types_lists_all_builtin_checks():
@@ -68,7 +68,7 @@ def test_no_command_prints_usage_and_exits_two():
 
 
 def test_run_missing_config_exits_two():
-    result = _cli("run", "/no/such/stackcheck.yml")
+    result = _cli("run", "/no/such/sample.yml")
     assert result.returncode == 2
     assert "not found" in result.stderr
 

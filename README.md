@@ -1,4 +1,4 @@
-# stackcheck
+# stackchecks
 
 A small health-check cli tool , that runs from the terminal. First you should write a YAML
 file listing all what to monitor ( HTTP endpoints, TCP ports, Docker containers,
@@ -8,7 +8,7 @@ drop-in for CI pipelines and cron jobs.
 
 ```
 
-$ stackcheck run
+$ stackchecks run
 STATUS  TYPE     TARGET               DETAILS  TIME    ERROR
 ✅      http     example.com          200      320ms
 ✅      port     localhost:5432       open     2ms
@@ -18,7 +18,7 @@ STATUS  TYPE     TARGET               DETAILS  TIME    ERROR
 5/6 checks passed
 ```
 
-## Why stackcheck
+## Why stackchecks
 
 - **Zero-dependency core** — only `pyyaml`; everything else is standard
   library (`socket`, `urllib.request`, `subprocess`, `shutil`).
@@ -39,7 +39,7 @@ Python 3.10+ required.
 
 ## Usage
 
-Write a `stackcheck.yml`:
+Write a `.yml file`:
 
 ```yaml
 checks:
@@ -65,14 +65,14 @@ checks:
 Then:
 
 ```bash
-stackcheck run                    # ./stackcheck.yml
-stackcheck run infra.yml          # another config file
-stackcheck run --json             # JSON array instead of the table
-stackcheck run --timeout 5        # override every check's timeout
-stackcheck run --no-color         # plain output
-stackcheck list-types             # all registered check types
-stackcheck --version
-python -m stackcheck run          # module invocation also works
+stackchecks run                    # ./name.yml
+stackchecks run infra.yml          # another config file
+stackchecks run --json             # JSON array instead of the table
+stackchecks run --timeout 5        # override every check's timeout
+stackchecks run --no-color         # plain output
+stackchecks list-types             # all registered check types
+stackchecks --version
+python -m stackchecks run          # module invocation also works
 ```
 
 ### Exit codes
@@ -117,7 +117,7 @@ Notes:
 
 ## JSON output
 
-`stackcheck run --json` prints an array of result objects with a stable
+`stackchecks run --json` prints an array of result objects with a stable
 schema (safe for `jq`, log pipelines, CI summaries):
 
 ```json

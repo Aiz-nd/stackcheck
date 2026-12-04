@@ -13,16 +13,16 @@ def fail(message: str) -> None:
 def required_keys(
     cfg: dict[str, Any],
     required: tuple[str, ...],
-    notRequired: frozenset[str],
+    allowed: frozenset[str],
     ctx: str,
 ) -> None:
   missing = [key for key in required if key not in cfg ]
   if missing:
     fail(f"{ctx}: There is a missed of a required key : {', '.join(map(repr, missing))}")
 
-  unknown = sorted(set(cfg) - set(required))
+  unknown = sorted(set(cfg) - set(allowed))
   if unknown: 
-    own= sorted(set(required - {"type"}))
+    own= sorted(set(required) - {"type"})
     fail(f"{ctx}: there are unknown key(s): {', '.join(map(repr, unknown))} (allowed: 'type' + {own})")   
 
 def get_str(cfg: dict[str,Any], key: int, ctx: str,)->str| None:
@@ -34,7 +34,7 @@ def get_str(cfg: dict[str,Any], key: int, ctx: str,)->str| None:
   return cfg[key]
 
 
-def get_int(cfg: dict[str, Any], key: str, ctx: str, * lo: int, hi: int)-> int | None:
+def get_int(cfg: dict[str, Any], key: str, ctx: str, * ,lo: int, hi: int)-> int | None:
   if key not in cfg:
     return None
   if isinstance(cfg[key], bool) or not isinstance(cfg[key],int ):

@@ -15,7 +15,7 @@ from ..models import checkResult
 #callable[argument, return]
 checkFn= Callable[[dict[str, Any]], checkResult]
 
-@dataclass(frozenset=True)
+@dataclass(frozen=True)
 class checkspec:
   """ everery details about a check type"""
   name: str
@@ -57,7 +57,7 @@ def get_check(type_name: str)-> checkspec:
   except KeyError:
     known= "," .join(sorted(_REGISTRY)) or "none registred"
     raise ConfigError(
-      f"unkown check type {type_name}, (known types: {known})"
+      f"unknown check type {type_name}, (known types: {known})"
     ) from None
 
 def known_types() -> list[str]:
@@ -71,7 +71,7 @@ def display_target(cfg: dict[str, Any]) -> str:
       target= target + "?" + parts.query
     return target 
   if "host" in cfg or "port" in cfg:
-    return f"{cfg.get('host','')}: {cfg.get('port', '')}" 
+    return f"{cfg.get('host','')}:{cfg.get('port', '')}" 
 
   for key in ("container","path"):
     if key in cfg :

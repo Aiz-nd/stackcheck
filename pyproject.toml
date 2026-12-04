@@ -3,12 +3,12 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "stackcheck"
+name = "stackchecks"
 description = "Health-check tool for services, run from the terminal."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "stackcheck contributors" }]
+authors = [{ name = "stackchecks contributors" }]
 keywords = ["healthcheck", "monitoring", "devops", "ci"]
 # Core stays dependency-light on purpose: PyYAML is the only hard dependency
 # (config parsing), everything else is standard library.
@@ -22,13 +22,13 @@ memory = ["psutil>=5.9"]
 dev = ["pytest>=7.0"]
 
 [project.scripts]
-stackcheck = "stackcheck.cli:main"
+stackchecks = "stackchecks.cli:main"
 
 [tool.setuptools.dynamic]
-version = { attr = "stackcheck.__version__" }
+version = { attr = "stackchecks.__version__" }
 
 [tool.setuptools]
-packages = ["stackcheck", "stackcheck.checks"]
+packages = ["stackchecks", "stackchecks.checks"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
